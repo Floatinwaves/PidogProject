@@ -6,10 +6,16 @@ mit einer simulierten Hardware, ausgefuehrt wird sie auf dem Pi.
 ## Entwicklung am PC (Windows)
 
 ```powershell
-.\setup_dev.ps1          # venv, SunFounder-Repos (external/), Pakete, Tests
-.\.venv\Scripts\Activate.ps1
-pytest
+# venv, SunFounder-Repos (external/), Pakete, Tests
+powershell -ExecutionPolicy Bypass -File .\setup_dev.ps1
+
+# Tests und eigene Skripte ohne Aktivierung des venv starten
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe mein_skript.py
 ```
+
+Wer `.\.venv\Scripts\Activate.ps1` nutzen will, muss einmalig
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` ausfuehren.
 
 `pidog_sim/` ersetzt die Pi-Hardware (I2C-Bus, GPIO, SPI, Shell-Befehle wie `pinctrl`/`i2cdetect`).
 Vor dem Import von `pidog` aufrufen:
