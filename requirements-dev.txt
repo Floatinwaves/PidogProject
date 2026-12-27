@@ -1,0 +1,11 @@
+# Laufzeit-Abhaengigkeiten, die auf dem PC installierbar sind
+# (lgpio, spidev, smbus, picamera2 gibt es nur auf dem Pi -> werden von pidog_sim ersetzt)
+numpy
+pillow
+pygame>=2.1.2
+pyserial
+smbus2
+readchar
+gpiozero
+pyaudio
+pytest

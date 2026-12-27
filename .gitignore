@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# SunFounder-Repos werden per setup_dev.ps1 geklont, nicht eingecheckt
+external/
+# simuliertes Home-Verzeichnis des Pi-Benutzers (Konfigdateien)
+.sim_home/
+.env
